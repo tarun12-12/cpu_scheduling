@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CPU Scheduling Simulator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="scanline"></div>
+  <div class="noise"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⚙</span>
+        <div>
+          <h1>CPU<span class="accent">SCHED</span></h1>
+          <p class="tagline">Cloud Task Scheduling Simulator</p>
+        </div>
+      </div>
+      <div class="status-bar">
+        <div class="status-dot"></div>
+        <span id="systemStatus">SYSTEM READY</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- CONTROLS PANEL -->
+    <section class="panel" id="controls">
+      <div class="panel-title">⚡ Algorithm & Task Controls</div>
+
+      <div class="algo-select-row">
+        <label>Algorithm</label>
+        <div class="algo-buttons">
+          <button class="algo-btn active" data-algo="fcfs">FCFS</button>
+          <button class="algo-btn" data-algo="sjf">SJF</button>
+          <button class="algo-btn" data-algo="priority">Priority</button>
+          <button class="algo-btn" data-algo="rr">Round Robin</button>
+        </div>
+        <div id="rrQuantumWrapper" style="display:none">
+          <label>Time Quantum</label>
+          <input type="number" id="rrQuantum" value="2" min="1" max="10" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label>Task Name</label>
+          <input type="text" id="taskName" placeholder="e.g. Task-A" />
+        </div>
+        <div class="field">
+          <label>Arrival Time</label>
+          <input type="number" id="arrivalTime" value="0" min="0" />
+        </div>
+        <div class="field">
+          <label>Burst Time</label>
+          <input type="number" id="burstTime" value="4" min="1" />
+        </div>
+        <div class="field" id="priorityField">
+          <label>Priority <span class="hint">(1=High)</span></label>
+          <input type="number" id="priority" value="1" min="1" max="10" />
+        </div>
+        <div class="field">
+          <label>Color Tag</label>
+          <input type="color" id="taskColor" value="#00ffaa" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-primary" onclick="addTask()">＋ Add Task</button>
+        <button class="btn-secondary" onclick="loadSample()">📋 Load Sample</button>
+        <button class="btn-danger" onclick="clearAll()">🗑 Clear All</button>
+      </div>
+    </section>
+
+    <!-- TASK QUEUE -->
+    <section class="panel" id="taskQueuePanel">
+      <div class="panel-title">📋 Task Queue</div>
+      <div class="table-wrap">
+        <table id="taskTable">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Arrival</th>
+              <th>Burst</th>
+              <th>Priority</th>
+              <th>Color</th>
+              <th>Remove</th>
+            </tr>
+          </thead>
+          <tbody id="taskBody"></tbody>
+        </table>
+        <div id="emptyMsg" class="empty-msg">No tasks yet. Add tasks above ↑</div>
+      </div>
+      <button class="btn-run" onclick="runScheduler()">▶ RUN SCHEDULER</button>
+    </section>
+
+    <!-- GANTT CHART -->
+    <section class="panel" id="ganttPanel" style="display:none">
+      <div class="panel-title">📊 Gantt Chart</div>
+      <div class="gantt-scroll">
+        <div id="ganttChart" class="gantt-chart"></div>
+        <div id="ganttTimeline" class="gantt-timeline"></div>
+      </div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <!-- RESULTS TABLE -->
+    <section class="panel" id="resultsPanel" style="display:none">
+      <div class="panel-title">📈 Results & Metrics</div>
+      <div class="table-wrap">
+        <table id="resultsTable">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Arrival</th>
+              <th>Burst</th>
+              <th>Completion</th>
+              <th>Turnaround</th>
+              <th>Waiting</th>
+              <th>Response</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+      <div class="averages" id="averages"></div>
+    </section>
+
+    <!-- ALGORITHM EXPLANATION -->
+    <section class="panel" id="explainPanel">
+      <div class="panel-title">💡 How This Algorithm Works</div>
+      <div id="algoExplain" class="algo-explain"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>CPU Scheduling Simulator &mdash; Cloud Task Manager</span>
+    <span id="clock"></span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
